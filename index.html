@@ -246,6 +246,7 @@
                 if (typeof renderDashboard === 'function') {
                     renderDashboard();
                 }
+                window.isCloudDataLoaded = true;
                 
                 console.log("Database successfully synced from cloud!");
             })
@@ -257,6 +258,15 @@
 
         async function saveDataToCloud() {
             if (userRole === "board") return;
+            if (!window.isCloudDataLoaded) {
+    console.warn("Cloud save blocked: Initial cloud data has not finished loading.");
+    return;
+}
+if (!Array.isArray(mockFacilities) || mockFacilities.length === 0) {
+    alert("Safety Stop: Cloud save blocked because the facilities list appears empty. Refresh the page to restore from cloud.");
+    return;
+}
+
             
             localStorage.setItem('sill_facilities', JSON.stringify(mockFacilities));
             localStorage.setItem('sill_leads', JSON.stringify(mockLeads));
