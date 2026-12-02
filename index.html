@@ -515,7 +515,8 @@ if (!Array.isArray(mockFacilities) || mockFacilities.length === 0) {
             if (leadsList) leadsList.innerHTML = '';
             
             mockFacilities.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-            mockLeads.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+            mockLeads.sort((a, b) => Number(b.id) - Number(a.id));
+
             const isReadonly = userRole === "board" ? "readonly disabled style='background:#f1f5f9; color:#64748b; cursor:not-allowed;'" : "";
             
             let tableHTML = `<div style="overflow-x: auto; border: 1px solid #cbd5e1; background: #ffffff; border-radius: 8px; margin-bottom: 24px;"><table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;"><thead style="background-color: #f1f5f9; border-bottom: 2px solid #cbd5e1;"><tr><th style="padding:14px 18px; font-weight:700; width:22%;">Facility Info</th><th style="padding:14px 18px; font-weight:700; width:22%;">Contacts Matrix</th><th style="padding:14px 18px; font-weight:700; width:10%;">Series Subscribed</th><th style="padding:14px 18px; font-weight:700; width:16%;">📋 Contract Status</th><th style="padding:14px 18px; font-weight:700; width:25%;">💳 Invoice & Payment Ledgers</th><th style="padding:14px 18px; text-align:center; width:5%;">Actions</th></tr></thead><tbody>`;
